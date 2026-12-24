@@ -3,6 +3,18 @@
 Paths below are relative to the plugin root. Run tests in a disposable Cordova
 test host containing this plugin; never use production credentials.
 
+## JavaScript bridge tests
+
+With Node.js and Mocha available in your development toolchain, run from the
+plugin root:
+
+```sh
+pnpm exec mocha --no-config tests/js/bridge.test.js
+```
+
+These tests load the shipped www bridge with mocked Cordova callbacks. They check
+request and cancel dispatch; they make no network request.
+
 ## Host TLS tests
 
 The Java suite in tests/native/HTTPPolicyTest.java requires FingerprintMatcher,
